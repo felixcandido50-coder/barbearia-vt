@@ -1,0 +1,376 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: #fff;
+    line-height: 1.6;
+}
+
+
+header {
+    background: url('https://images.unsplash.com/photo-1503951458645-643d53d7c0c3') center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(0,0,0,0.7);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #c59d5f;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #fff;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c59d5f;
+}
+
+/* HERO */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    max-width: 700px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.btn {
+    background: #c59d5f;
+    color: #000;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #a8844c;
+}
+
+/* SEÇÕES */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: #c59d5f;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+
+    /* manter o grid centralizado e mais próximo do topo */
+    margin: 0 auto;
+    padding-top: 0;
+    align-items: flex-start;
+}
+
+/* Puxa as cards de Trabalhos pra cima (mais perto do header/nav) */
+#trabalhos .cards {
+    margin-top: -40px;
+    padding-top: 0;
+}
+
+
+/* garante que o bloco de Trabalhos não fique “descendo” demais */
+#trabalhos.section {
+    /* deixa a seção logo abaixo do cabeçalho/nav */
+    padding-top: 60px;
+    margin-top: -700px;
+}
+
+
+
+
+
+
+
+
+.card {
+    background: #222;
+    padding: 20px;
+    width: 220px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #2c2c2c;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.preco {
+    color: #c59d5f;
+    font-weight: bold;
+}
+
+/* SOBRE */
+.section_alt {
+    /* coloca Sobre logo abaixo do header/nav */
+    padding: 60px 20px;
+    background: #1a1a1a;
+    text-align: center;
+    margin-top: -800px;
+}
+
+
+.section_alt h2 {
+    margin-bottom: 20px;
+    color: #c59d5f;
+}
+
+.qualidade {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #c59d5f;
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        
+    }
+    /* ===== CARRINHO ===== */
+
+#cart {
+    position: fixed;
+    right: 20px;
+    /* bottom será controlado pelo JS para ficar “colado” na seção Trabalhos */
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+
+    background: #222;
+
+    color: #fff;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+
+    z-index: 999;
+}
+
+
+#cart h3 {
+    margin-bottom: 15px;
+    color: #c59d5f;
+}
+
+#cart-items {
+    margin-bottom: 15px;
+}
+
+.cart-item {
+    padding: 8px;
+    margin-bottom: 5px;
+    background: #333;
+    border-radius: 5px;
+}
+
+#total {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #c59d5f;
+}
+
+#cart button {
+    width: 100%;
+    padding: 10px;
+
+    background: #c59d5f;
+    color: #000;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+#cart button:hover {
+    background: #a8844c;
+}
+/* Área do carrinho */
+#cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Cada item do carrinho */
+/* ===== CARRINHO ===== */
+
+#cart {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+
+    background: #222;
+    color: #fff;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+
+    border: 2px solid #c59d5f;
+
+    z-index: 999;
+}
+
+#cart h3 {
+    margin-bottom: 15px;
+    color: #c59d5f;
+    text-align: center;
+}
+
+/* Área dos itens */
+#cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Cada item */
+.cart-item {
+    background: #2c2c2c;
+    color: #fff;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+
+    border-left: 4px solid #c59d5f;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+    transition: 0.3s;
+}
+
+/* Hover */
+.cart-item:hover {
+    transform: scale(1.02);
+    background: #333;
+}
+
+/* Total */
+#total {
+    margin-top: 20px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    color: #c59d5f;
+
+    text-align: center;
+}
+
+/* Botão */
+#cart button {
+    width: 100%;
+    padding: 10px;
+
+    background: #c59d5f;
+    color: #000;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+#cart button:hover {
+    background: #a8844c;
+}
+    
+
+    
+}
